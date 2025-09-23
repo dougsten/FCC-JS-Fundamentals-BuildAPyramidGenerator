@@ -3,7 +3,7 @@ function pyramid(char, rows, vtxDown) {
   let numSpaces = 0;
   let length = (Math.floor(rows * 2 - 1));//?
   let chars = "";
-  let outStr = "";
+  let outStr = "\n";
   if (!vtxDown) {
     let numChars = -1;
     for (let i = 0; i < rows; i++) {
@@ -11,7 +11,7 @@ function pyramid(char, rows, vtxDown) {
       numSpaces = (length - numChars) / 2;
       chars = char.repeat(numChars);
       const spaces = space.repeat(numSpaces);
-      outStr = outStr + `${spaces}${chars}${spaces}` + "\n" ;
+      outStr = outStr + `${spaces}${chars}` + "\n" ;
     };
     return outStr;
   } else if (vtxDown) {
@@ -24,10 +24,11 @@ function pyramid(char, rows, vtxDown) {
       numSpaces = (length - numChars) / 2;
       chars = char.repeat(numChars);
       const spaces = space.repeat(numSpaces);
-      outStr = outStr + `${spaces}${chars}${spaces}` + "\n" ;
+      outStr = outStr + `${spaces}${chars}` + "\n" ;
     };
     return outStr;
   };
 };
 
+console.log(pyramid("o", 4, false));
 console.log(pyramid("p", 5, true));
